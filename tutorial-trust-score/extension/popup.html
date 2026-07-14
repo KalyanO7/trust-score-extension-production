@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tutorial Trust Score</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        min-width: 320px;
+        font-family: Inter, Arial, sans-serif;
+        background: linear-gradient(135deg, #020617, #0f172a 55%, #111827);
+        color: #f8fafc;
+      }
+      .card {
+        padding: 16px;
+        border-radius: 18px;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      }
+      .card.safe {
+        background: linear-gradient(135deg, rgba(22, 163, 74, 0.22), rgba(6, 95, 70, 0.28));
+        border: 1px solid rgba(74, 222, 128, 0.45);
+        color: #dcfce7;
+      }
+      .card.warning {
+        background: linear-gradient(135deg, rgba(234, 179, 8, 0.22), rgba(180, 83, 9, 0.28));
+        border: 1px solid rgba(250, 204, 21, 0.45);
+        color: #fef9c3;
+      }
+      .card.danger {
+        background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(127, 29, 29, 0.28));
+        border: 1px solid rgba(248, 113, 113, 0.45);
+        color: #fee2e2;
+      }
+      .title {
+        font-size: 17px;
+        font-weight: 800;
+        margin: 0 0 4px;
+        color: #f8fafc;
+        letter-spacing: 0.01em;
+      }
+      .subtitle {
+        color: #93c5fd;
+        font-size: 12px;
+        margin: 0 0 12px;
+      }
+      .score-box {
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        border-radius: 18px;
+        padding: 14px;
+        text-align: center;
+        margin-top: 8px;
+        box-shadow: 0 10px 30px rgba(2, 6, 23, 0.35);
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      }
+      .score-box.safe {
+        background: linear-gradient(135deg, rgba(22, 163, 74, 0.22), rgba(6, 95, 70, 0.28));
+        border-color: rgba(74, 222, 128, 0.45);
+        color: #dcfce7;
+      }
+      .score-box.warning {
+        background: linear-gradient(135deg, rgba(234, 179, 8, 0.22), rgba(180, 83, 9, 0.28));
+        border-color: rgba(250, 204, 21, 0.45);
+        color: #fef9c3;
+      }
+      .score-box.danger {
+        background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(127, 29, 29, 0.28));
+        border-color: rgba(248, 113, 113, 0.45);
+        color: #fee2e2;
+      }
+      .score-value {
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .score-label {
+        font-size: 12px;
+        color: #cbd5e1;
+        margin-top: 4px;
+      }
+      .tag {
+        display: inline-block;
+        margin-top: 8px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(59, 130, 246, 0.2);
+        color: #bfdbfe;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .message {
+        margin-top: 10px;
+        font-size: 13px;
+        color: #e2e8f0;
+        line-height: 1.45;
+      }
+      .status {
+        margin-top: 10px;
+        font-size: 12px;
+        color: #64748b;
+      }
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1 class="title">Tutorial Trust Score</h1>
+      <p class="subtitle">Instant trust signal for tutorial videos.</p>
+
+      <div class="score-box">
+        <div id="score-value" class="score-value">--</div>
+        <div id="score-label" class="score-label">Loading score…</div>
+        <div id="score-tag" class="tag hidden"></div>
+      </div>
+
+      <div id="message" class="message"></div>
+      <div id="status" class="status">Analyzing this video…</div>
+    </div>
+
+    <script>
+      !(function (t, e) {
+        var o, n, p, r;
+        e.__SV || ((window.posthog = e), (e._i = []), (e.init = function (i, s, a) {
+          function g(t, e) {
+            var o = e.split('.');
+            (2 == o.length && ((t = t[o[0]]), (e = o[1])), (t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))); }));
+          }
+          (((p = t.createElement('script')).type = 'text/javascript'), (p.crossOrigin = 'anonymous'), (p.async = !0), (p.src = s.api_host.replace('.i.posthog.com', '-assets.i.posthog.com') + '/static/array.js'), (r = t.getElementsByTagName('script')[0]).parentNode.insertBefore(p, r));
+          var u = e;
+          for (void 0 !== a ? (u = e[a] = []) : (a = 'posthog'), u.people = u.people || [], u.toString = function (t) { var e = 'posthog'; return ('posthog' !== a && (e += '.' + a), t || (e += ' (stub)'), e); }, u.people.toString = function () { return u.toString(1) + '.people (stub)'; }, o = 'init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug'.split(' ',), n = 0; n < o.length; n++) g(u, o[n]); e._i.push([i, s, a]); }), (e.__SV = 1));
+      })(document, window.posthog || []);
+      posthog.init('phc_Byk4KS7RvDL8NV4QBWG6NvC2n3cT2ms2PDDV5QFmL3Wh', {
+        api_host: 'https://us.i.posthog.com',
+        defaults: '2026-05-30'
+      });
+    </script>
+    <script src="popup.js"></script>
+  </body>
+</html>

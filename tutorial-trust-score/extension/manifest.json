@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Tutorial Trust Score",
+  "version": "1.0.0",
+  "description": "Quickly score whether tutorial comments suggest the video delivered value or redirected viewers to a promotion.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://*/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src https://us.i.posthog.com https://*.posthog.com https://trust-score-worker.tutorial-trust-score.workers.dev https://www.googleapis.com https://api.anthropic.com"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Tutorial Trust Score"
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}

@@ -1,0 +1,7 @@
+name = "trust-score-worker"
+main = "worker.js"
+compatibility_date = "2024-01-01"
+
+[[kv_namespaces]]
+binding = "TRUST_SCORE_CACHE"
+id = "c2758dbd32da468f80734b2d98025868"
