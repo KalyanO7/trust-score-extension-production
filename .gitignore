@@ -1,0 +1,9 @@
+# Ignore local environment files
+tutorial-trust-score/worker/.env
+
+# Ignore Wrangler local state
+tutorial-trust-score/worker/.wrangler/
+
+# Ignore Mac/Windows editor files
+.DS_Store
+Thumbs.db

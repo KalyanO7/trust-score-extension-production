@@ -1,7 +1,6 @@
 const DEFAULT_WORKER_URL = 'https://trust-score-worker.tutorial-trust-score.workers.dev/analyze';
 const GUARD_TOKEN = 'trust-score-guard-v1';
 const GUARD_HEADER = 'x-trust-score-token';
-const POSTHOG_PROJECT_TOKEN = 'phc_Byk4KS7RvDL8NV4QBWG6NvC2n3cT2ms2PDDV5QFmL3Wh';
 const STORAGE_KEYS = {
   workerUrl: 'trustScoreWorkerUrl',
   cache: 'trustScoreCache'
@@ -15,8 +14,6 @@ async function init() {
   const scoreLabelEl = document.getElementById('score-label');
   const scoreTagEl = document.getElementById('score-tag');
   const messageEl = document.getElementById('message');
-
-  await trackPopupOpened();
 
   const stored = await chrome.storage.local.get([STORAGE_KEYS.workerUrl, STORAGE_KEYS.cache]);
   const workerUrl = stored[STORAGE_KEYS.workerUrl] || DEFAULT_WORKER_URL;
@@ -68,30 +65,6 @@ async function init() {
   } catch (error) {
     statusEl.textContent = 'Unable to reach the worker.';
     renderFallback('The score could not be loaded right now.', scoreValueEl, scoreLabelEl, scoreTagEl, messageEl);
-  }
-}
-
-async function trackPopupOpened() {
-  if (!POSTHOG_PROJECT_TOKEN || POSTHOG_PROJECT_TOKEN.includes('replace')) {
-    return;
-  }
-
-  try {
-    const payload = {
-      api_key: POSTHOG_PROJECT_TOKEN,
-      event: 'popup_opened',
-      properties: {},
-      timestamp: new Date().toISOString(),
-      distinct_id: 'anonymous'
-    };
-
-    await fetch('https://us.i.posthog.com/capture/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-  } catch (error) {
-    // Fail silently so the extension stays usable even if analytics is unavailable.
   }
 }
 

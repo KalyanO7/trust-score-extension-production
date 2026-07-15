@@ -9,8 +9,9 @@ This folder contains a minimal MVP for a Chrome extension plus a Cloudflare Work
 
 ## Setup
 1. Deploy the worker from the worker folder with Wrangler.
-2. Update the worker URL in extension/popup.js or enter it in the popup.
-3. Load the extension in Chrome via chrome://extensions -> Load unpacked.
+2. From the worker folder, copy `./worker/.env.example` to `./worker/.env` and set your worker secrets.
+3. Update the worker URL in extension/popup.js or enter it in the popup.
+4. Load the extension in Chrome via chrome://extensions -> Load unpacked.
 
 ## Worker deployment
 ```bash
